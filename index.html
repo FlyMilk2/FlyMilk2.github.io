@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jyonchev.me — Isotope Physics Server</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --border: #232b3a;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #151d2e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .status-pill.online {
+      color: var(--green);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+    .status-pill.online .dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .status-pill.offline {
+      color: var(--red);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+    .status-pill.offline .dot {
+      background: var(--red);
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .endpoint-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+
+    .endpoint-box code {
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #08101c;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 0.25rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">jyonchev.me</div>
+      <h1>Yordan Yonchev</h1>
+      <p class="subtitle">Real-time simulation, graphics, and systems projects.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Isotope WebSocket Physics Server</h2>
+        <span id="statusPill" class="status-pill">
+          <span class="dot"></span>
+          <span id="statusText">Checking server…</span>
+        </span>
+      </div>
+
+      <p class="desc">
+        Authoritative 2D and 3D rigid-body physics server powered by
+        <strong>Rubidium</strong> and streamed over <strong>Agoo WebSockets</strong>.
+      </p>
+
+      <div class="endpoint-box">
+        <code id="wsEndpoint">wss://isotope.jyonchev.me/ws</code>
+        <button id="copyBtn" class="copy-btn" type="button">Copy</button>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://isotope.jyonchev.me/visualization.html" target="_blank" rel="noopener">
+          Launch 2D Visualizer
+        </a>
+        <a class="btn btn-primary" href="https://isotope.jyonchev.me/visualization_3d.html" target="_blank" rel="noopener">
+          Launch 3D Visualizer
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/FlyMilk1/Isotope" target="_blank" rel="noopener">
+          Isotope on GitHub
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Hosted on GitHub Pages · Backend on Azure App Service</span>
+      <span>
+        <a href="https://github.com/FlyMilk1" target="_blank" rel="noopener">GitHub (@FlyMilk1)</a>
+        ·
+        <a href="https://isotope.jyonchev.me/health" target="_blank" rel="noopener">Health Check</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    const statusPill = document.getElementById('statusPill');
+    const statusText = document.getElementById('statusText');
+    const copyBtn = document.getElementById('copyBtn');
+    const wsEndpoint = document.getElementById('wsEndpoint').textContent;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(wsEndpoint);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      } catch {
+        copyBtn.textContent = 'Failed';
+      }
+    });
+
+    (function checkWebSocket() {
+      let settled = false;
+      const ws = new WebSocket(wsEndpoint);
+
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          ws.close();
+          statusPill.classList.add('offline');
+          statusText.textContent = 'Timed out';
+        }
+      }, 6000);
+
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ action: 'list_scenes', request_id: 'landing-ping' }));
+      };
+
+      ws.onmessage = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          statusPill.classList.add('online');
+          statusText.textContent = 'Online (WSS)';
+          ws.close();
+        }
+      };
+
+      ws.onerror = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          statusPill.classList.add('offline');
+          statusText.textContent = 'Offline';
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
